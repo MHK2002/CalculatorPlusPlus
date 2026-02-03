@@ -214,9 +214,8 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## 👨‍💻 Author
 
-**King Khan**
-- GitHub: [@kingkhan](https://github.com/kingkhan)
-- Portfolio: [Your Website]
+**MHK2002**
+- GitHub: [@MHK2002](https://github.com/MHK2002)
 
 ## ⭐ Acknowledgments
 
