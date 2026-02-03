@@ -1,0 +1,2 @@
+recursive-include . *.h *.cpp *.pro *.md *.yml
+include LICENSE CONTRIBUTING.md BUILD.md

@@ -1,0 +1,46 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Install Qt
+      run: sudo apt-get update && sudo apt-get install -y qtbase5-dev qttools5-dev
+    
+    - name: Build
+      run: |
+        cd $GITHUB_WORKSPACE
+        qmake 'Calculator++.pro'
+        make
+    
+    - name: Build Tests
+      run: |
+        cd tests
+        qmake CONFIG+=debug_and_release
+        make
+    
+    - name: Run Tests
+      run: |
+        cd tests
+        ./test_calculator
+
+  code-quality:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Install dependencies
+      run: sudo apt-get update && sudo apt-get install -y cppcheck
+    
+    - name: Run cppcheck
+      run: cppcheck --enable=all --suppress=missingIncludeSystem src/
